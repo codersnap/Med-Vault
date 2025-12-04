@@ -1,0 +1,420 @@
+/* calendar.css - Updated to match Medvault UI */
+
+/* Main container for the appointments page */
+.custom-view-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 600px;
+  height: calc(100vh - 200px);
+  max-height: 800px;
+}
+
+/* Header section containing month/year, navigation, and view buttons */
+.custom-header-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f9fafb;
+  color: #333;
+  padding: 12px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Month and year display */
+.custom-month-year {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f766e; /* Teal-700 to match navbar */
+}
+
+/* Navigation buttons (previous/next month) */
+.custom-navigation {
+  display: flex;
+  align-items: center;
+}
+
+.custom-navigation button {
+  background: none;
+  border: none;
+  color: #0f766e; /* Teal-700 */
+  padding: 4px 8px;
+  margin: 0 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-navigation button:hover {
+  background-color: rgba(20, 184, 166, 0.1); /* Teal-500 with opacity */
+}
+
+/* View buttons (Calendar/List) and Today button container */
+.custom-view-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-view-actions .view-button,
+.custom-view-actions .today-button {
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Default state for view buttons */
+.custom-view-actions .view-button {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+/* Active state for view buttons - matching the green button in image */
+.custom-view-actions .view-button.active {
+  background-color: #0f766e; /* Changed from green to teal-700 */
+  color: white;
+}
+
+/* Today button specific style */
+.custom-view-actions .today-button {
+  background-color: #ccfbf1; /* Teal-100 */
+  color: #0f766e; /* Teal-700 */
+}
+
+.custom-view-actions .today-button:hover {
+  background-color: #99f6e4; /* Teal-200 */
+}
+
+/* Weekday header row */
+.custom-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.custom-calendar-weekdays .weekday {
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* Day grid container */
+.custom-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: #fff;
+  flex-grow: 1;
+  border-top: 1px solid #f1f5f9;
+}
+
+/* Individual day cell in the calendar grid */
+.custom-calendar-days .day {
+  cursor: pointer;
+  color: #334155;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 80px;
+  padding: 6px;
+  border-right: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-calendar-days .day:hover:not(.empty):not(.dull) {
+  background-color: #f9fafb;
+}
+
+/* Styling for days outside the current month */
+.custom-calendar-days .day.dull {
+  color: #cbd5e1;
+  background-color: #fafafa;
+  cursor: default;
+}
+
+/* Styling for today's date */
+.custom-calendar-days .day.today {
+  background-color: #f0fdfa; /* Teal-50 */
+  color: #0f766e; /* Teal-700 */
+  font-weight: bold;
+}
+
+/* Styling for selected date */
+.custom-calendar-days .day.selected {
+  background-color: #ccfbf1; /* Teal-100 */
+  color: #0f766e; /* Teal-700 */
+  font-weight: bold;
+}
+
+/* Day number display - top-left aligned as in screenshot */
+.day-number {
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Special treatment for today's day number (green circle) */
+.day.today .day-number {
+  background-color: #0f766e; /* Changed from green to teal-700 */
+  color: white;
+  border-radius: 50%;
+}
+
+/* Container for appointment brief details within a day cell */
+.appointment-details {
+  width: 100%;
+  font-size: 11px;
+  margin-top: 4px;
+  overflow-y: auto;
+  max-height: calc(100% - 28px);
+}
+
+/* Individual appointment brief styling */
+.appointment-brief {
+  background-color: rgba(15, 118, 110, 0.1); /* Teal-700 with opacity */
+  border-left: 3px solid #0f766e; /* Teal-700 */
+  padding: 3px 6px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.appointment-brief:hover {
+  background-color: rgba(15, 118, 110, 0.2); /* Teal-700 with more opacity */
+}
+
+/* Appointment time display in brief view */
+.appointment-time {
+  font-weight: bold;
+  color: #0f766e; /* Teal-700 */
+}
+
+/* Doctor name display in brief view */
+.appointment-doctor {
+  color: #475569;
+  font-size: 10px;
+}
+
+/* --- List View Styling --- */
+/* Container for the list view content */
+.custom-list-container {
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.custom-list-view {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.appointments-section {
+  margin-bottom: 24px;
+}
+
+.appointments-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0f766e; /* Teal-700 */
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.section-title {
+  font-size: 1.25rem;
+}
+
+.appointment-count {
+  background-color: #ccfbf1; /* Teal-100 */
+  color: #0f766e; /* Teal-700 */
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.custom-appointment-item {
+  background-color: white;
+  border-left: 4px solid #0f766e; /* Teal-700 */
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.custom-appointment-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.past-appointment {
+  border-left-color: #94a3b8;
+  background-color: #f8fafc;
+}
+
+.custom-appointment-details {
+  flex-grow: 1;
+}
+
+.doctor-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.custom-appointment-date-time {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.date {
+  font-weight: 600;
+  color: #0f766e; /* Teal-700 */
+}
+
+.time {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.status-badge.bg-emerald-100 {
+  background-color: #ccfbf1; /* Teal-100 */
+  color: #0f766e; /* Teal-700 */
+}
+
+.status-badge.bg-gray-100 {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.no-appointments-message {
+  text-align: center;
+  color: #64748b;
+  padding: 24px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* --- Appointment Popup Styling --- */
+.appointment-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.appointment-popup {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.popup-close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.popup-close-button:hover {
+  color: #475569;
+}
+
+.appointment-popup-content {
+  width: 100%;
+}
+
+.appointment-popup-content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 1px solid #064e3b;
+  padding-bottom: 2px;
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
